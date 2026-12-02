@@ -126,6 +126,9 @@
     if (!Ctor) return;
     try {
       audioCtx = new Ctor();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
     } catch {
       audioCtx = null;
     }
